@@ -1,6 +1,6 @@
 """HTTP webhook on port 8080.
 
-GET /health reports ok. POST returns APP_SECRET_MESSAGE and stores nothing.
+GET / and GET /health report ok. POST returns APP_SECRET_MESSAGE and stores nothing.
 """
 
 import os
@@ -24,7 +24,7 @@ class ReusableServer(ThreadingHTTPServer):
 
 class WebhookHandler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:
-        if self.path.split("?", 1)[0] != "/health":
+        if self.path.split("?", 1)[0] not in ("/", "/health"):
             self.send_response(404)
             self.end_headers()
             return
