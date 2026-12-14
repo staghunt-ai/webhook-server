@@ -5,7 +5,8 @@ WORKDIR /app
 ENV PYTHONPATH=/app/src \
     PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
-    HEALTH_URL=http://127.0.0.1:8080/health
+    HEALTH_URL=http://127.0.0.1:8080/health \
+    APP_SECRET_MESSAGE=test-reply
 
 COPY pyproject.toml README.md LICENSE ./
 COPY src ./src
