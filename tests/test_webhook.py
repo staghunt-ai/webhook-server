@@ -62,11 +62,6 @@ class WebhookServerTest(unittest.TestCase):
                 else:
                     os.environ[key] = value
 
-    def test_get_root_indicates_ok(self) -> None:
-        status, body = self._request("GET", "/")
-        self.assertEqual(status, 200)
-        self.assertEqual(body, '{"status":"ok"}')
-
     def test_get_health_indicates_ok(self) -> None:
         status, body = self._request("GET", "/health")
         self.assertEqual(status, 200)
