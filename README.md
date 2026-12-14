@@ -1,12 +1,8 @@
-# oss-library
+# webhook-server
 
-A small Python client for an HTTP quote service.
+HTTP server on port 8080.
 
-```python
-from oss_library import QuoteClient
-
-quote = QuoteClient("http://127.0.0.1:8081").fetch_quote()
-```
+`GET /health` returns a JSON body whose status is ok. A `POST`, including an empty body, answers with the exact text of `APP_SECRET_MESSAGE`. The server is stateless: it does not use a database or an external service.
 
 ## Run locally
 
@@ -14,7 +10,7 @@ quote = QuoteClient("http://127.0.0.1:8081").fetch_quote()
 docker compose up
 ```
 
-Compose builds the image on the first run and starts the sample with a mock of the quote service named in `.env.example`. The sample writes JSON logs to stdout. After it is healthy, open `http://127.0.0.1:8080/health`.
+Compose builds the image on the first run and starts the server on port 8080. After it is healthy, open `http://127.0.0.1:8080/health`.
 
 ## License
 
