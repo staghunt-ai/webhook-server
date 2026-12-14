@@ -29,8 +29,10 @@ services:
       SAMPLE_PORT: ${SAMPLE_PORT:-8080}
       HEALTH_URL: ${HEALTH_URL:-http://127.0.0.1:8080/health}
       APP_SECRET_MESSAGE: ${APP_SECRET_MESSAGE:-test-reply}
-    ports:
-      - "${SAMPLE_PORT:-8080}:${SAMPLE_PORT:-8080}"
+    # The proxy reaches this port on the compose network. Publishing it on the
+    # host is in docker-compose.override.yml, which Coolify does not load.
+    expose:
+      - "${SAMPLE_PORT:-8080}"
     depends_on:
       mock-quote-api:
         condition: service_healthy
